@@ -2,15 +2,19 @@
 // ゲームの状態は { max, drawn } で、drawn は引いた番号を引いた順に並べた配列。
 // どの関数も状態を書きかえず、必要なら新しい状態を返す。
 
+/** 範囲の上限として受け付けるいちばん大きい値。
+ *  実際のビンゴは75か90。大きすぎる値で配列や画面が作れなくならないよう、100までにする。 */
+export const MAX_RANGE = 100;
+
 /**
  * 新しいゲームを作る（リセットでも使う）。
- * @param {number} max 範囲の上限（1以上の整数）
+ * @param {number} max 範囲の上限（1 〜 MAX_RANGE の整数）
  * @returns {{ max: number, drawn: number[] }}
- * @throws {RangeError} max が1以上の整数でないとき
+ * @throws {RangeError} max が 1 〜 MAX_RANGE の整数でないとき
  */
 export function createGame(max) {
-    if (!Number.isInteger(max) || max < 1) {
-        throw new RangeError(`範囲の上限は1以上の整数にしてください: ${max}`);
+    if (!Number.isInteger(max) || max < 1 || max > MAX_RANGE) {
+        throw new RangeError(`範囲の上限は1〜${MAX_RANGE}の整数にしてください: ${max}`);
     }
     return { max, drawn: [] };
 }

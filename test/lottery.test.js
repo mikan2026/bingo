@@ -1,14 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, drawNumber, getRemaining, isFinished } from '../js/lottery.js';
+import { MAX_RANGE, createGame, drawNumber, getRemaining, isFinished } from '../js/lottery.js';
 
 test('createGame は範囲の上限と空の drawn を持つゲームを作る', () => {
     assert.deepEqual(createGame(75), { max: 75, drawn: [] });
     assert.deepEqual(createGame(1), { max: 1, drawn: [] });
 });
 
-test('createGame は1以上の整数でない値で RangeError を投げる', () => {
-    for (const max of [0, -1, 7.5, NaN, Infinity, '75', undefined]) {
+test('createGame は上限ちょうど（MAX_RANGE = 100）まで受け付ける', () => {
+    assert.equal(MAX_RANGE, 100);
+    assert.deepEqual(createGame(MAX_RANGE), { max: MAX_RANGE, drawn: [] });
+});
+
+test('createGame は 1 〜 MAX_RANGE の整数でない値で RangeError を投げる', () => {
+    for (const max of [0, -1, 7.5, NaN, Infinity, '75', undefined, MAX_RANGE + 1, 1e9]) {
         assert.throws(() => createGame(max), RangeError, `max = ${String(max)}`);
     }
 });

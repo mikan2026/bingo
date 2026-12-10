@@ -1,4 +1,4 @@
-import { createGame, drawNumber, getRemaining, isFinished } from './lottery.js';
+import { MAX_RANGE, createGame, drawNumber, getRemaining, isFinished } from './lottery.js';
 
 const maxInput = document.querySelector('#max-input');
 const errorMessage = document.querySelector('#error-message');
@@ -22,6 +22,9 @@ let view = 'grid';
 let spin = null;
 // 音を鳴らすか。ページを開き直すと「音あり」に戻る。
 let soundOn = true;
+
+// 入力欄の上限も、ルールと同じ値にそろえる（矢印キーや ▲ ボタンで上限を超えないように）
+maxInput.max = String(MAX_RANGE);
 
 // 演出で数字を何回切りかえるか
 const SPIN_STEPS = 24;
@@ -90,12 +93,21 @@ function playReveal() {
 
 // ---------- 画面の更新 ----------
 
+// 3桁の番号（100）は幅が広いので、wide クラスを付けて文字を小さくする
+function isWide(value) {
+    return String(value).length >= 3;
+}
+
+function showCurrent(value) {
+    currentNumber.textContent = value;
+    currentNumber.classList.toggle('wide', isWide(value));
+}
+
 function createItem(number, className) {
     const item = document.createElement('li');
     item.textContent = number;
-    if (className) {
-        item.className = className;
-    }
+    item.className = className;
+    item.classList.toggle('wide', isWide(number));
     return item;
 }
 
@@ -128,7 +140,7 @@ function render() {
     // 演出中の数字は tick() が書きかえるので、ここでは触らない
     if (!spinning) {
         const last = game?.drawn.at(-1);
-        currentNumber.textContent = last ?? '–';
+        showCurrent(last ?? '–');
         currentNumber.classList.toggle('empty', last === undefined);
     }
     ball.classList.toggle('spinning', spinning);
@@ -162,7 +174,7 @@ function tick() {
         return;
     }
     const { candidates } = spin;
-    currentNumber.textContent = candidates[Math.floor(Math.random() * candidates.length)];
+    showCurrent(candidates[Math.floor(Math.random() * candidates.length)]);
     currentNumber.classList.remove('empty');
     playTick();
     spin.timer = setTimeout(tick, spinDelay(spin.step, SPIN_STEPS));
@@ -203,7 +215,7 @@ function startGame() {
         return true;
     } catch (error) {
         if (error instanceof RangeError) {
-            errorMessage.textContent = '範囲には1以上の整数を入れてください。';
+            errorMessage.textContent = `範囲には1〜${MAX_RANGE}の整数を入れてください。`;
             return false;
         }
         throw error;

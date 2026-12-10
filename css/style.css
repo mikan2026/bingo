@@ -232,6 +232,10 @@ input:focus-visible {
     letter-spacing: -0.03em;
 }
 
+.current-number.wide {
+    font-size: calc(var(--size) * 0.24);
+}
+
 /* まだ番号がないときは、玉を暗くする */
 .ball:has(.current-number.empty) {
     background: radial-gradient(circle at 50% 50%, #3b4366, #252b47 60%, #161a30);
@@ -440,14 +444,19 @@ input:focus-visible {
     border-radius: 50%;
 }
 
-.history-list.grid {
+/* どちらの表示も同じ15列のマスにする。100個でも7行に収まる。 */
+.history-list.grid,
+.history-list.order {
     display: grid;
     grid-template-columns: repeat(15, minmax(0, 1fr));
     gap: 0.3em;
 }
 
-.history-list.grid li {
+.history-list li {
     aspect-ratio: 1;
+}
+
+.history-list.grid li {
     color: var(--dim);
     background: rgba(255, 255, 255, 0.035);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
@@ -462,16 +471,8 @@ input:focus-visible {
     box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.35);
 }
 
-.history-list.order {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    gap: 0.3em;
-}
-
-.history-list.order li {
-    width: 2.1em;
-    height: 2.1em;
+.history-list li.wide {
+    font-size: 0.72em;
 }
 
 /* 直前の番号は、どちらの表示でも同じ色で目立たせる。
