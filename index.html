@@ -7,28 +7,42 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <main>
-        <section class="settings">
-            <label for="max-input">番号の範囲：1〜</label>
+    <header class="topbar">
+        <h1 class="logo" aria-label="BINGO">
+            <span aria-hidden="true">B</span><span aria-hidden="true">I</span><span aria-hidden="true">N</span><span aria-hidden="true">G</span><span aria-hidden="true">O</span>
+        </h1>
+        <div class="settings">
+            <label for="max-input">番号の範囲</label>
+            <span class="settings-range">1 〜</span>
             <input id="max-input" type="number" min="1" step="1" value="75" inputmode="numeric">
-            <p id="error-message" class="error" role="alert"></p>
-        </section>
-
-        <section class="current">
-            <p class="current-label">直前の番号</p>
-            <p id="current-number" class="current-number" aria-live="polite">–</p>
-        </section>
-
-        <div class="actions">
-            <button id="draw-button" class="draw-button" type="button">引く</button>
-            <button id="reset-button" class="reset-button" type="button">リセット</button>
+            <button id="sound-button" class="sound-button" type="button" aria-pressed="true">🔊 音あり</button>
         </div>
-        <p id="finished-message" class="finished" hidden>すべて引き終わりました</p>
+    </header>
+
+    <main class="layout">
+        <section class="stage">
+            <p class="current-label">直前の番号</p>
+            <div id="ball" class="ball">
+                <div class="ball-face">
+                    <span id="current-number" class="current-number empty">–</span>
+                </div>
+            </div>
+            <p id="announce" class="visually-hidden" aria-live="polite"></p>
+            <p id="error-message" class="error" role="alert"></p>
+            <p id="finished-message" class="finished" hidden>すべて引き終わりました</p>
+            <div class="actions">
+                <button id="draw-button" class="draw-button" type="button">引く</button>
+                <button id="reset-button" class="reset-button" type="button">リセット</button>
+            </div>
+        </section>
 
         <section class="history">
-            <div class="view-switch" role="group" aria-label="一覧の表示">
-                <button type="button" data-view="grid" aria-pressed="true">すべての番号</button>
-                <button type="button" data-view="order" aria-pressed="false">引いた順</button>
+            <div class="history-header">
+                <h2 class="history-title">引いた番号 <span id="draw-count" class="draw-count"></span></h2>
+                <div class="view-switch" role="group" aria-label="一覧の表示">
+                    <button type="button" data-view="grid" aria-pressed="true">すべての番号</button>
+                    <button type="button" data-view="order" aria-pressed="false">引いた順</button>
+                </div>
             </div>
             <ol id="history-list" class="history-list grid"></ol>
         </section>
