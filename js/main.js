@@ -49,6 +49,7 @@ function renderHistory() {
 function render() {
     const last = game?.drawn.at(-1);
     currentNumber.textContent = last ?? '–';
+    currentNumber.classList.toggle('empty', last === undefined);
 
     // 引き始めたら範囲は変えられない。消すものがないあいだはリセットも押せない。
     const started = game !== null;
