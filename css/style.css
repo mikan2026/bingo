@@ -123,6 +123,21 @@ input:focus-visible {
     text-align: center;
 }
 
+.sound-button {
+    margin-left: 1em;
+    padding: 0.3em 0.9em;
+    border: 2px solid var(--panel-border);
+    border-radius: 999px;
+    background: rgba(20, 26, 46, 0.9);
+    color: var(--text);
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.sound-button[aria-pressed="false"] {
+    color: var(--muted);
+}
+
 .settings input:disabled {
     border-color: transparent;
     background: transparent;

@@ -11,6 +11,7 @@ const finishedMessage = document.querySelector('#finished-message');
 const drawCount = document.querySelector('#draw-count');
 const historyList = document.querySelector('#history-list');
 const viewButtons = document.querySelectorAll('.view-switch button');
+const soundButton = document.querySelector('#sound-button');
 
 // まだ1回も引いていないあいだは null。1回目に「引く」を押したときに作る。
 let game = null;
@@ -19,6 +20,8 @@ let view = 'grid';
 // 演出中だけ { result, candidates, step, timer } が入る。
 // 結果（result）は演出の前に決めておき、演出が終わってから game に入れる。
 let spin = null;
+// 音を鳴らすか。ページを開き直すと「音あり」に戻る。
+let soundOn = true;
 
 // 演出で数字を何回切りかえるか
 const SPIN_STEPS = 24;
@@ -55,6 +58,9 @@ function getAudio() {
 }
 
 function beep(frequency, startAfter, duration, type, volume) {
+    if (!soundOn) {
+        return;
+    }
     const context = getAudio();
     if (context === null) {
         return;
@@ -143,6 +149,8 @@ function render() {
     for (const button of viewButtons) {
         button.setAttribute('aria-pressed', String(button.dataset.view === view));
     }
+    soundButton.setAttribute('aria-pressed', String(soundOn));
+    soundButton.textContent = soundOn ? '🔊 音あり' : '🔇 音なし';
     renderHistory();
 }
 
@@ -223,6 +231,11 @@ resetButton.addEventListener('click', () => {
     errorMessage.textContent = '';
     announce.textContent = '';
     ball.classList.remove('reveal');
+    render();
+});
+
+soundButton.addEventListener('click', () => {
+    soundOn = !soundOn;
     render();
 });
 
