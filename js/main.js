@@ -1,4 +1,4 @@
-import { createGame, drawNumber, getRemaining, isFinished } from './lottery.js';
+import { MAX_RANGE, createGame, drawNumber, getRemaining, isFinished } from './lottery.js';
 
 const maxInput = document.querySelector('#max-input');
 const errorMessage = document.querySelector('#error-message');
@@ -22,6 +22,9 @@ let view = 'grid';
 let spin = null;
 // 音を鳴らすか。ページを開き直すと「音あり」に戻る。
 let soundOn = true;
+
+// 入力欄の上限も、ルールと同じ値にそろえる（矢印キーや ▲ ボタンで上限を超えないように）
+maxInput.max = String(MAX_RANGE);
 
 // 演出で数字を何回切りかえるか
 const SPIN_STEPS = 24;
@@ -203,7 +206,7 @@ function startGame() {
         return true;
     } catch (error) {
         if (error instanceof RangeError) {
-            errorMessage.textContent = '範囲には1以上の整数を入れてください。';
+            errorMessage.textContent = `範囲には1〜${MAX_RANGE}の整数を入れてください。`;
             return false;
         }
         throw error;
