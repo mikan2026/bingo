@@ -7,8 +7,8 @@ test('createGame は範囲の上限と空の drawn を持つゲームを作る',
     assert.deepEqual(createGame(1), { max: 1, drawn: [] });
 });
 
-test('createGame は上限ちょうど（MAX_RANGE = 99）まで受け付ける', () => {
-    assert.equal(MAX_RANGE, 99);
+test('createGame は上限ちょうど（MAX_RANGE = 100）まで受け付ける', () => {
+    assert.equal(MAX_RANGE, 100);
     assert.deepEqual(createGame(MAX_RANGE), { max: MAX_RANGE, drawn: [] });
 });
 

@@ -93,12 +93,21 @@ function playReveal() {
 
 // ---------- 画面の更新 ----------
 
+// 3桁の番号（100）は幅が広いので、wide クラスを付けて文字を小さくする
+function isWide(value) {
+    return String(value).length >= 3;
+}
+
+function showCurrent(value) {
+    currentNumber.textContent = value;
+    currentNumber.classList.toggle('wide', isWide(value));
+}
+
 function createItem(number, className) {
     const item = document.createElement('li');
     item.textContent = number;
-    if (className) {
-        item.className = className;
-    }
+    item.className = className;
+    item.classList.toggle('wide', isWide(number));
     return item;
 }
 
@@ -131,7 +140,7 @@ function render() {
     // 演出中の数字は tick() が書きかえるので、ここでは触らない
     if (!spinning) {
         const last = game?.drawn.at(-1);
-        currentNumber.textContent = last ?? '–';
+        showCurrent(last ?? '–');
         currentNumber.classList.toggle('empty', last === undefined);
     }
     ball.classList.toggle('spinning', spinning);
@@ -165,7 +174,7 @@ function tick() {
         return;
     }
     const { candidates } = spin;
-    currentNumber.textContent = candidates[Math.floor(Math.random() * candidates.length)];
+    showCurrent(candidates[Math.floor(Math.random() * candidates.length)]);
     currentNumber.classList.remove('empty');
     playTick();
     spin.timer = setTimeout(tick, spinDelay(spin.step, SPIN_STEPS));
