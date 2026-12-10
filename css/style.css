@@ -40,7 +40,19 @@ main {
     font-size: 2rem;
 }
 
-.draw-button:disabled {
+.actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.reset-button {
+    padding: 0.4em 1.2em;
+    font-size: 1.1rem;
+}
+
+.draw-button:disabled,
+.reset-button:disabled {
     cursor: not-allowed;
 }
 

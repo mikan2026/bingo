@@ -4,6 +4,7 @@ const maxInput = document.querySelector('#max-input');
 const errorMessage = document.querySelector('#error-message');
 const currentNumber = document.querySelector('#current-number');
 const drawButton = document.querySelector('#draw-button');
+const resetButton = document.querySelector('#reset-button');
 const finishedMessage = document.querySelector('#finished-message');
 const historyList = document.querySelector('#history-list');
 const viewButtons = document.querySelectorAll('.view-switch button');
@@ -49,7 +50,12 @@ function render() {
     const last = game?.drawn.at(-1);
     currentNumber.textContent = last ?? '–';
 
-    const finished = game !== null && isFinished(game);
+    // 引き始めたら範囲は変えられない。消すものがないあいだはリセットも押せない。
+    const started = game !== null;
+    maxInput.disabled = started;
+    resetButton.disabled = !started;
+
+    const finished = started && isFinished(game);
     drawButton.disabled = finished;
     finishedMessage.hidden = !finished;
 
@@ -78,6 +84,16 @@ drawButton.addEventListener('click', () => {
     }
     errorMessage.textContent = '';
     game = drawNumber(game, Math.random).game;
+    render();
+});
+
+resetButton.addEventListener('click', () => {
+    if (!window.confirm('引いた番号をすべて消します。本当に消しますか？')) {
+        return;
+    }
+    // 表示の切り替え（view）は好みなので残し、ゲームの記録だけを消す。
+    game = null;
+    errorMessage.textContent = '';
     render();
 });
 
