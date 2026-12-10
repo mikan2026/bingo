@@ -1,0 +1,41 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+.settings input {
+    width: 5em;
+    font-size: 1.25rem;
+}
+
+.error {
+    min-height: 1.5em;
+    margin: 0.5rem 0 0;
+    color: #b00020;
+}
+
+.current-label {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.current-number {
+    margin: 0;
+    font-size: 10rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.draw-button {
+    padding: 0.5em 2em;
+    font-size: 2rem;
+}

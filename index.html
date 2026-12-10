@@ -4,8 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ビンゴ</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <main>
+        <section class="settings">
+            <label for="max-input">番号の範囲：1〜</label>
+            <input id="max-input" type="number" min="1" step="1" value="75" inputmode="numeric">
+            <p id="error-message" class="error" role="alert"></p>
+        </section>
+
+        <section class="current">
+            <p class="current-label">直前の番号</p>
+            <p id="current-number" class="current-number" aria-live="polite">–</p>
+        </section>
+
+        <button id="draw-button" class="draw-button" type="button">引く</button>
+    </main>
+
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
