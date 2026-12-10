@@ -39,3 +39,79 @@ main {
     padding: 0.5em 2em;
     font-size: 2rem;
 }
+
+.draw-button:disabled {
+    cursor: not-allowed;
+}
+
+.finished {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.history {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.view-switch {
+    display: inline-flex;
+    margin-bottom: 1rem;
+}
+
+.view-switch button {
+    padding: 0.4em 1.2em;
+    font-size: 1.1rem;
+    border: 2px solid #333;
+    background: #fff;
+    color: #333;
+}
+
+.view-switch button[aria-pressed="true"] {
+    background: #333;
+    color: #fff;
+}
+
+.history-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 1.75rem;
+    font-weight: bold;
+}
+
+.history-list.grid {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 0.3rem;
+}
+
+.history-list.grid li {
+    padding: 0.2em 0;
+    border: 1px solid #ccc;
+    color: #bbb;
+}
+
+.history-list.grid li.drawn {
+    background: #333;
+    color: #fff;
+}
+
+.history-list.order {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.history-list.order li {
+    min-width: 2.5em;
+    padding: 0.2em 0;
+    border: 1px solid #333;
+}
+
+.history-list li.last {
+    outline: 4px solid #d35400;
+    outline-offset: 2px;
+}

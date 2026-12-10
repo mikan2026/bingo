@@ -20,6 +20,15 @@
         </section>
 
         <button id="draw-button" class="draw-button" type="button">引く</button>
+        <p id="finished-message" class="finished" hidden>すべて引き終わりました</p>
+
+        <section class="history">
+            <div class="view-switch" role="group" aria-label="一覧の表示">
+                <button type="button" data-view="grid" aria-pressed="true">すべての番号</button>
+                <button type="button" data-view="order" aria-pressed="false">引いた順</button>
+            </div>
+            <ol id="history-list" class="history-list grid"></ol>
+        </section>
     </main>
 
     <script type="module" src="js/main.js"></script>
